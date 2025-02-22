@@ -19,7 +19,7 @@
 
 ---
 
-## Now to Configure ur First EXChange for Livetrading:
+## Now to Configure ur First Exchange for Livetrading:
 
 - cd /home/GitHub/JackrabbitRelay
 - ./Extras/TV2Exchange kucoin MAIN
