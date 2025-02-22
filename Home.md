@@ -1,8 +1,6 @@
 # BTQuant Framework  
 *Unleashing the Power of Quantitative Trading*
 
-![BTQuant](https://raw.githubusercontent.com/itsXactlY/BTQuant/refs/heads/mainv2/Example%20imgs/BTQuant_logo.png)
-
 > **Work in Progress**  
 > If you’ve made it this far, we invite you to [Join our Discord](https://discord.gg/Y7uBxmRg3Z) and be part of the evolution of quantitative trading.  
 >  
