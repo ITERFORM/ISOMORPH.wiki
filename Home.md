@@ -1,5 +1,5 @@
 ### Introduction ... 
-
+---
 ... and why i spend almost 5 years to get to actual state where it is now ...
 
 It started with an idea that struck me like a bolt of lightning, when I was once again tormented by depression - and I tried to channel my mood into something positive, the idea came to me: why not channel the gut-wrenching boredom into something positive, and I remembered how I mined Bitcoin with my dual core processor at the end of 2013~.
@@ -31,7 +31,7 @@ After so much painstaking let me Introduce you the *BTQuant Framework* to *Unlea
 ---
 > If you’ve made it this far, we invite you to [Join our Discord](https://discord.gg/Y7uBxmRg3Z) and be part of the evolution of quantitative trading.  
 >  
-> **Curious what 100 lines of Machine Learning Algo can do?**  
+> **Curious what 100 lines of code for an Machine Learning Algo can do?**  
 > [Find out here!](https://t.me/BTQuant) – it won’t bite, we promise!
 
 ---
