@@ -21,6 +21,10 @@ Fill in the necessary identification strings provided by your JackRabbitRelay se
 ```bash
 python3 __LIVE__Binance.py
 ```
+## Running on Mexc:
+```bash
+python3 __LIVE__Mexc.py
+```
 ## Running on PancakeSwap:
 ```bash
 python3 __LIVE__PancakeSwap.py
