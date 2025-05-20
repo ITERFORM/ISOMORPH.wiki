@@ -1,3 +1,37 @@
+## Quick way for Framework itself below:
+
+- git clone https://github.com/itsXactlY/BTQuant.git
+- cd BTQuant
+- python3 -m venv .btq
+- source .btq/bin/activate
+- cd dependencies
+- pip install .
+- cd ..
+
+
+Optional for C++ PyBinding MsSQL Adapter (in case the precompiled versions are too new)
+
+- cd MsSQL
+- pip install .
+
+---
+
+### **For Backtesting:**
+```bash
+python3 Example_Backtest_CCXT.py
+```
+
+### **For Forward/Live Trading:**
+- **Setup**: Fill in the identification strings from your JackRabbitRelay setup, Privatekey for Web3 Access, etc.
+- **Run Forward/Live Trading on Binance:**
+```bash
+python3 Example_Trading_CCXT.py
+```
+- **Run Forward/Live Trading on PancakeSwap:**
+```bash
+python3 <missing :: comes back soon>
+```
+
 ## Quick way for JackRabbitRelay:
 
 - cd /home
@@ -49,48 +83,6 @@ To automatically Start JackRabbit after an Reboot:
 
 
 
-
-
-
-## Quick way for Framework itself below:
-
-- git clone https://github.com/itsXactlY/BTQuant.git
-- cd BTQuant
-- python3 -m venv .btq
-- source .btq/bin/activate
-- cd dependencies
-- pip install setuptools wheel
-- pip install .
-- cd BTQ_Exchanges
-- pip install .
-- cd ../fastquant
-- pip install .
-
-
-Optional for C++ PyBinding MsSQL Adapter
-
-- cd Optional/MsSQL_CPP
-- pip install -r requirements.txt
-- python setup.py build_ext --inplace
-- cd ../..
-
----
-
-### **For Backtesting:**
-```bash
-python3 Crypto_CCXT_BollingerBands.py
-```
-
-### **For Forward/Live Trading:**
-- **Setup**: Copy `dontcommit.py.template` to `dontcommit.py` and fill in the identification strings from your JackRabbitRelay setup, or Privatekey for Web3 Access.
-- **Run Forward/Live Trading on Binance:**
-```bash
-python3 __LIVE__Binance.py
-```
-- **Run Forward/Live Trading on PancakeSwap:**
-```bash
-python3 __LIVE__PancakeSwap.py
-```
 
 ## Example Output when everything is setup well, and working as expected:
 ```py

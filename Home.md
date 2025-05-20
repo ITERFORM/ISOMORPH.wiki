@@ -1,27 +1,22 @@
 ## Introduction
 
-I spent nearly 5 years figuring out what I Need... The journey began during a period of depression when I decided to channel my negative energy into something productive. Remembering my experience mining Bitcoin in late 2013, I decided to explore automated crypto trading.
-Not being interested in manual trading, I discovered "_BlueBot_" after some research. I became hooked, spending days and nights optimizing settings. Eventually, I managed impressive results - turning a 3% take profit into over 450% on a single trade that trailed the market for over a week. Later I discovered BlueBot was an abandoned project, primarily used to lure beginners like myself.
+My five-year journey to develop BTQuant began during a difficult personal period when I channeled my energy into exploring automated crypto trading. Having briefly mined Bitcoin in late 2013, I was curious about automation possibilities in this space.
+With no interest in manual trading, I began researching and discovered "BlueBot." I spent considerable time learning and optimizing settings, eventually achieving some positive results—including a trade that turned a 3% target into over 450% by following market momentum for over a week. Later, I learned that BlueBot was actually an abandoned project commonly used to attract beginners.
+This experience led me to explore leveraged trading and test various trading bots. Each platform I tried had limitations—some were overly complex, others responded too slowly to market conditions, and many had implementation issues.
+I experimented with Freqtrade, but despite creating detailed strategies, I found the system's response time insufficient for my needs. Hummingbot showed promise with its Marketmaker Strategy on spot markets after considerable experimentation, but its increasingly complex codebase presented challenges even for its developers.
+Backtrader came next—initially daunting but impressively efficient with minimal code. During a personal setback, I temporarily returned to Freqtrade but remained concerned about its performance for high-frequency trading due to REST API dependencies.
+My attempts to build from scratch repeatedly encountered obstacles with CCXT and other middleware components. Troubleshooting these issues consumed more time than actual trading development.
+A turning point came when I discovered a GitHub repository connecting Backtrader with CCXT, inspiring me to create something similar but customized to my specific needs. After developing several iterations over the years, BTQuant emerged.
+The goal was straightforward: develop a system combining dollar-cost averaging with high-frequency trading that offered accurate backtesting and could respond to market changes quickly. I wanted reliable results accounting for practical considerations like slippage and fees without requiring extensive additional configuration.
+Trading inevitably involves losses—something I've experienced firsthand. Each setback provided valuable lessons that informed subsequent development decisions.
+Backtrader's decade of development by experienced professionals, its adoption by professional trading firms, and its use in numerous quantitative trading studies suggested it would be a dependable foundation requiring less troubleshooting than alternatives.
+I'm pleased to share BTQuant—a framework designed to enhance quantitative trading capabilities. I'm grateful for the contribution of Jackrabbit Relay, which was instrumental in realizing this vision by providing the reliability and performance needed.
+BTQuant remains under active development, with several features planned for the future:
 
-My exploration continued as I ventured into leveraged trading. I tested numerous trading bots but found them all lacking - either too complex, too slow to respond to market conditions, or poorly coded.
-I tried Freqtrade, like many others, but found it disappointing. Despite writing complex strategies with hundreds of lines of code, the system responded too slowly and wasn't something I could trust with my capital.
+Support for alot of additional exchanges
+Implementation of a MsSQL database for improved data handling
+More comprehensive examples for new users
+Prebuilt solutions for common trading configurations
+Tweaked for Speed, get the maximum, for minimum hardware consumption
 
-Hummingbot followed, which operated profitably with its Marketmaker Strategy on spot markets after much trial and error. However, it too had limitations - the codebase had become so convoluted that even the developers struggled to understand or modify it. I then discovered Backtrader. Initially intimidating in its complexity, it delivered impressive results with minimal code. Depression intervened, and I temporarily returned to Freqtrade, but remained dissatisfied with its performance for high-frequency trading due to its REST API dependencies back then.
-
-So then i developed numerous prototypes from scratch, but kept encountering problems with CCXT - a frustratingly slow codebase that frequently broke without warning, apart many other middleware. I spent more time debugging errors than actually trading.
-
-The breakthrough came when I found a GitHub repository connecting Backtrader with CCXT. This inspired me to build something similar but tailored specifically to my requirements. After developing several prototypes over the last years, BTQuant was finally born.
-My vision was straightforward: create a simple system combining dollar-cost averaging with high-frequency trading, while ensuring backtest results were accurate and the system could respond to market changes in seconds. Unlike Freqtrade and similar frameworks, I wanted reliable results that accounted for slippage and fees without requiring additional implementation.
-Trading involves losses - my collection of liquidation emails attests to this fact. But each failure taught me something valuable. Meanwhile, Freqtrade's issues were consistently downplayed.
-
-Backtrader, developed by genuine experts over a decade, has earned widespread respect in the community and is used by prop firms with substantial resources. It has been integral to countless quantitative trading studies, convincing me it was a reliable foundation that wouldn't require endless debugging.
-
-After years of frustration, I'm proud to introduce BTQuant - a framework designed to unleash the true power of quantitative trading. I must acknowledge and honor the implementation of Jackrabbit Relay, which played a crucial role in making this vision a reality. Its contribution to the BTQuant framework has been invaluable, providing the reliability and performance needed to bring true quantitative trading capabilities to life.
-It's important to note that BTQuant is still a work in progress, with many exciting features planned for future development, including:
-
-* Support for new exchanges
-* Implementation of a LiveTrading MsSQL database for improved data handling in forward/live trading scenarios
-* Enhanced examples to help users get started
-* Prebuild solutions for common trading configurations
-
-As development continues, BTQuant will evolve to become an even more powerful tool for quantitative traders seeking reliable, responsive, and accurate trading solutions.
+As development continues, BTQuant will evolve to offer increasingly robust solutions for quantitative traders seeking reliability, responsiveness, and accuracy.
