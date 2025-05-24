@@ -1,0 +1,104 @@
+# BTQuant Virtual Machine - Quick Start Guide
+
+Welcome to the BTQuant ready-to-go virtual machine! This pre-configured environment gets you up and running with BTQuant in minutes.
+
+## What is Included
+
+This virtual machine comes fully loaded with everything you need for algorithmic trading:
+
+**Operating System**
+- EndeavourOS Mercury Neo (beginner-friendly Arch Linux distribution)
+- Choice between lightweight desktop environment or pre-configured SSH setup
+
+**Development Environment**
+- Visual Studio Code with essential extensions
+- Python development environment
+- All necessary dependencies pre-installed
+
+**BTQuant Platform**
+- Complete BTQuant installation ready to use
+- Backtesting capabilities configured
+- Microsoft SQL Server integration ready
+- Live trading environment prepared
+
+## System Requirements
+
+**Minimum Requirements:**
+- 2GB RAM (16GB recommended)
+- 10GB free disk space
+- Virtualization software (VMware, VirtualBox, etc.)
+- x64 processor with virtualization support enabled
+
+**Recommended Specifications:**
+- 16GB+ RAM for optimal performance
+- SSD storage for faster operations
+- Multi-core processor
+
+## Quick Setup
+
+### Step 1: Download the VM
+Download the virtual machine image from the provided mirror:
+- **Mirror 1**: [Google Drive](https://drive.google.com/file/d/15mfnq-vobJAtBKQZ0Jepkv3CDpxZjwbv/view?usp=drive_link)
+
+### Step 2: Import into Virtualization Software
+1. Open your preferred virtualization software (VMware Workstation, VirtualBox, etc.)
+2. Import the downloaded VM file
+3. Allocate recommended system resources
+4. Start the virtual machine
+
+### Step 3: First Boot Configuration
+Upon first boot, you'll be prompted to:
+- Choose your desktop environment or SSH-only setup
+- Configure network settings
+- Set up user credentials
+
+### Step 4: Verify BTQuant Installation
+1. Open terminal or connect via SSH
+2. Navigate to /home/btquant/projects/BTQuant directory
+
+## Desktop vs SSH Setup
+
+**Desktop Environment**
+- Full graphical interface
+- Perfect for beginners
+- Visual Studio Code with GUI
+- Easy file management
+
+**SSH-Only Setup**
+- Minimal resource usage
+- Command-line interface
+- Ideal for local-server deployment
+- Remote access optimized
+
+## Getting Started with BTQuant
+
+Once your VM is running, BTQuant is ready to use immediately. The installation includes:
+
+- Pre-configured database connections
+- Sample strategies and backtests
+- Live trading templates
+- Comprehensive logging setup
+
+## Support and Documentation
+
+For detailed documentation about BTQuant features and advanced configuration:
+- Check the main BTQuant documentation
+- Join the community Discord for support
+- Advanced PM2 monitoring guide (coming soon)
+
+## Troubleshooting
+
+**Common Issues:**
+- **VM won't start**: Ensure virtualization is enabled in BIOS
+- **Performance issues**: Increase allocated RAM and CPU cores
+- **Network connectivity**: Check VM network adapter settings
+
+---
+
+**Note**: This virtual machine is designed for educational and development purposes. Always test strategies thoroughly before deploying with real capital.
+
+**Community**: [Join our Discord](https://discord.gg/Y7uBxmRg3Z) community for support, strategy sharing, and updates on new features.
+
+---
+
+*Ready to start algorithmic trading? Boot up your VM and dive in!*
