@@ -1,0 +1,264 @@
+# BTQuant Virtual Machine - Microsoft SQL Installation Guide
+
+This guide walks you through installing Microsoft SQL Server, Azure Data Studio, and setting up the BTQuant database on Arch Linux (EndeavourOS).
+
+## Prerequisites
+
+- Arch Linux or EndeavourOS system
+- At least 16GB RAM (we'll configure SQL Server to use 12GB)
+- AUR helper (yay) installed
+
+## Step 1: Install SQL Server ODBC Driver and Tools
+
+First, install the necessary ODBC drivers and command-line tools:
+
+```bash
+# Install ODBC driver for SQL Server
+yay -S msodbcsql
+
+# Install SQL Server command-line tools
+yay -S mssql-tools
+```
+
+## Step 2: Install SQL Server
+
+Install SQL Server for Linux:
+
+```bash
+# Install SQL Server
+yay -S mssql-server
+
+# Configure SQL Server (first-time setup)
+sudo /opt/mssql/bin/mssql-conf setup
+```
+
+During the configuration, you'll be prompted to:
+- Choose an edition (Developer edition is free and recommended)
+- Set the SA (system administrator) password
+- Accept the license terms
+
+## Step 3: Start and Enable SQL Server Service
+
+```bash
+# Start SQL Server service
+sudo systemctl start mssql-server
+
+# Enable SQL Server to start on boot
+sudo systemctl enable mssql-server
+
+# Check if SQL Server is running
+sudo systemctl status mssql-server
+```
+
+## Step 4: Verify SQL Server Installation
+
+Test the connection to ensure SQL Server is running properly:
+
+```bash
+# Test connection with sqlcmd
+sqlcmd -S localhost -U SA -P 'YourPassword'
+```
+
+If successful, you should see the SQL command prompt: `1>`
+
+Type `quit` to exit.
+
+## Step 5: Install Azure Data Studio
+
+Install Azure Data Studio for a graphical interface:
+
+```bash
+# Install Azure Data Studio from AUR
+yay -S azuredatastudio-bin
+```
+
+## Step 6: Configure Azure Data Studio
+
+1. **Launch Azure Data Studio**:
+  ```bash
+  azuredatastudio
+  ```
+
+2. **Add New Connection**:
+  - Click "New Connection" or press `Ctrl+Shift+N`
+  - Fill in the connection details:
+    - **Server**: `localhost` or `127.0.0.1`
+    - **Authentication Type**: SQL Login
+    - **User name**: `SA`
+    - **Password**: [Your SA password from setup]
+    - **Database**: `<Default>`
+    - **Server group**: `<Default>`
+  - Click "Connect"
+
+## Step 7: Configure SQL Server Memory Usage
+
+Set SQL Server to use a maximum of 12GB RAM:
+
+1. **Using SQL Command**:
+  ```sql
+  -- Connect to SQL Server and run this command
+  EXEC sp_configure 'max server memory (MB)', 12288;
+  RECONFIGURE;
+  GO
+  ```
+
+2. **Using Azure Data Studio**:
+  - Connect to your server
+  - Open a new query window
+  - Run the above SQL commands
+
+3. **Verify the configuration**:
+  ```sql
+  -- Check current memory configuration
+  EXEC sp_configure 'max server memory (MB)';
+  GO
+  ```
+
+## Step 8: Create BacktraderData Database
+
+Create the required database for BTQuant:
+
+1. **Using Azure Data Studio**:
+  - Right-click on your server connection
+  - Select "New Query"
+  - Run the following SQL:
+
+  ```sql
+  -- Create BacktraderData database
+  CREATE DATABASE BacktraderData;
+  GO
+  
+  -- Verify database creation
+  SELECT name FROM sys.databases WHERE name = 'BacktraderData';
+  GO
+  ```
+
+2. **Using Command Line**:
+  ```bash
+  sqlcmd -S localhost -U SA -P 'YourPassword' -Q "CREATE DATABASE BacktraderData;"
+  ```
+
+## Step 9: Configure Database for BTQuant
+
+Set up the database with proper settings for trading applications:
+
+```sql
+-- Use the BacktraderData database
+USE BacktraderData;
+GO
+
+-- Set database to Simple recovery model for better performance
+ALTER DATABASE BacktraderData SET RECOVERY SIMPLE;
+GO
+
+-- Create a dedicated user for BTQuant (optional but recommended)
+CREATE LOGIN btquant_user WITH PASSWORD = 'SecurePassword123!';
+GO
+
+CREATE USER btquant_user FOR LOGIN btquant_user;
+GO
+
+-- Grant necessary permissions
+ALTER ROLE db_owner ADD MEMBER btquant_user;
+GO
+```
+
+## Step 10: Test Database Connection
+
+Verify everything is working:
+
+1. **Test connection to BacktraderData**:
+  ```sql
+  -- Connect to BacktraderData database
+  USE BacktraderData;
+  GO
+  
+  -- Create a test table
+  CREATE TABLE TestTable (
+      ID int IDENTITY(1,1) PRIMARY KEY,
+      TestData varchar(50)
+  );
+  GO
+  
+  -- Insert test data
+  INSERT INTO TestTable (TestData) VALUES ('BTQuant Test');
+  GO
+  
+  -- Select test data
+  SELECT * FROM TestTable;
+  GO
+  
+  -- Clean up test table
+  DROP TABLE TestTable;
+  GO
+  ```
+
+## Troubleshooting
+
+**Common Issues:**
+
+1. **SQL Server won't start**:
+  ```bash
+  # Check logs
+  sudo journalctl -u mssql-server -f
+  
+  # Check configuration
+  sudo /opt/mssql/bin/mssql-conf validate
+  ```
+
+2. **Connection refused**:
+  ```bash
+  # Check if SQL Server is listening
+  sudo netstat -tlnp | grep 1433
+  
+  # Check firewall (if enabled)
+  sudo ufw allow 1433
+  ```
+
+3. **Memory configuration not applied**:
+  ```bash
+  # Restart SQL Server service
+  sudo systemctl restart mssql-server
+  ```
+
+4. **Azure Data Studio connection issues**:
+  - Verify server name is `localhost` or `127.0.0.1`
+  - Ensure SA password is correct
+  - Try connecting with `sqlcmd` first to verify server is accessible
+
+## Connection String for BTQuant
+
+Use this connection string format in your BTQuant configuration:
+
+```python
+# Example connection string for BTQuant
+connection_string = "mssql+pyodbc://SA:YourPassword@localhost/BacktraderData?driver=ODBC+Driver+17+for+SQL+Server"
+```
+
+## Performance Optimization
+
+Additional SQL Server optimizations for trading applications:
+
+```sql
+-- Optimize for trading workloads
+ALTER DATABASE BacktraderData SET AUTO_CREATE_STATISTICS ON;
+GO
+
+ALTER DATABASE BacktraderData SET AUTO_UPDATE_STATISTICS ON;
+GO
+
+-- Set appropriate file growth
+ALTER DATABASE BacktraderData 
+MODIFY FILE (NAME = 'BacktraderData', FILEGROWTH = 512MB);
+GO
+
+ALTER DATABASE BacktraderData 
+MODIFY FILE (NAME = 'BacktraderData_Log', FILEGROWTH = 128MB);
+GO
+```
+
+---
+
+**Note**: Remember to secure your SQL Server installation by using strong passwords and limiting network access if not needed. For production environments, consider creating dedicated users instead of using the SA account.
+
+**Next Steps**: Your SQL Server is now ready for BTQuant. Configure your trading application to use the BacktraderData database with the connection details from this setup.
