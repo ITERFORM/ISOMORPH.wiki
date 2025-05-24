@@ -1,1 +1,1 @@
-![BTQuant](https://raw.githubusercontent.com/itsXactlY/BTQuant/refs/heads/mainv2/Example%20imgs/BTQuant_logo.png)
+![BTQuant](https://raw.githubusercontent.com/itsXactlY/BTQuant/7fd75a3e128aceca6f9f7616f9632fe522a92108/Example%20imgs/BTQuant_logo.png)
