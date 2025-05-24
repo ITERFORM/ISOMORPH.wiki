@@ -19,10 +19,12 @@ Backtrader's decade of development by experienced professionals, its adoption by
 Im pleased to share BTQuant—a framework designed to enhance quantitative trading capabilities. Im grateful for the contribution of Jackrabbit Relay, which was instrumental in realizing this vision by providing the reliability and performance needed.
 BTQuant remains under active development, with several features planned for the future:
 
-Support for alot of additional exchanges
-Implementation of MicrosoftSQL database for improved data handling
-More comprehensive examples for new users 
-Prebuilt solutions for common trading configurations (Simple to Machine Learning)
-Tweaked for Speed, get the maximum, for minimum hardware consumption
+- Support for alot of additional exchanges ✅ Done.
+- Implementation of MicrosoftSQL database for improved data handling ✅ Done.
+- More comprehensive examples for new users ✅ Done.
+- Prebuilt solutions for common trading configurations (Simple to Machine Learning) ✅ Done.
+- Tweaked for Speed, get the maximum, for minimum hardware consumption ✅ Done.
+
+- Missing something along the list? Want something? Let me know!
 
 As development continues, BTQuant will evolve to offer increasingly robust solutions for quantitative traders seeking reliability, responsiveness, and accuracy.
