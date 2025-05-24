@@ -18,14 +18,14 @@ Optional for C++ PyBinding MsSQL Adapter (in case the precompiled versions are t
 
 ### **For Backtesting:**
 ```bash
-python3 Example_Backtest_CCXT.py
+python3 Examples/Example_Backtest_CCXT.py
 ```
 
 ### **For Forward/Live Trading:**
 - **Setup**: Fill in the identification strings from your JackRabbitRelay setup, Privatekey for Web3 Access, etc.
 - **Run Forward/Live Trading on Binance:**
 ```bash
-python3 Example_Trading_CCXT.py
+python3 Examples/Example_Trading_CCXT.py
 ```
 - **Run Forward/Live Trading on PancakeSwap:**
 ```bash
